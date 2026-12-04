@@ -1,39 +1,47 @@
-# WiseWallet Landing Page & Portal Unduhan
+# WiseWallet
 
-Halaman web resmi dan portal unduhan APK Android untuk **WiseWallet**, dibangun dengan web statis ringan (**Vite + HTML5/CSS3/ES Modules + GSAP 3**) yang mendukung Bahasa Indonesia & Inggris serta tema Terang & Gelap.
+WiseWallet adalah aplikasi pencatat keuangan harian untuk Android yang berjalan tanpa internet, gratis, tanpa iklan, dan langsung bisa dipakai tanpa daftar akun. Seluruh catatan Anda tersimpan di perangkat sendiri.
 
-- **Situs Resmi:** https://khairul2991.github.io/wisewallet/
-- **Unduhan APK (GitHub Releases):** https://github.com/Khairul2991/wisewallet/releases
+- Situs resmi dan pratinjau interaktif: https://khairul2991.github.io/wisewallet/
+- Unduh versi terbaru: https://github.com/Khairul2991/wisewallet/releases/latest
 
-## Fitur Portal
+## Fitur Utama
 
-- **Pratinjau Interaktif:** Simulasi fitur utama WiseWallet (Beranda, Kalender, Anggaran, Utang-Piutang, Catat Suara, dan Foto Struk).
-- **Ukuran APK Otomatis & Cache 24 Jam:** Ukuran file untuk seluruh varian APK diambil langsung dari GitHub Releases terbaru, dilengkapi snapshot saat build (`src/data/release-sizes-snapshot.json`) dan cache persisten 24 jam di browser (`localStorage`).
-- **Kontak Langsung:** Section `#kontak` dengan input judul dan pesan yang menyusun `mailto:` ke `auni4040@gmail.com` serta tombol salin email 1-klik.
-- **Deploy Otomatis GitHub Pages:** Workflow `.github/workflows/deploy-pages.yml` berjalan pada setiap `push` ke `main`, jadwal harian (`02:00 UTC` / `09:00 WIB`), dan pemicu manual (`workflow_dispatch`) untuk memperbarui snapshot ukuran APK secara berkala.
+- Catat transaksi harian dengan tiga cara: ketik manual, rekam suara dalam bahasa sehari-hari, atau foto struk belanja. Semuanya diproses langsung di HP tanpa internet dan menampilkan pratinjau dulu sebelum disimpan.
+- Kelola banyak dompet dan pindahkan saldo antar dompet tanpa mengacaukan total pengeluaran bulanan.
+- Pantau anggaran belanja bulanan untuk semua dompet atau per dompet, lengkap dengan batas aman harian.
+- Lihat arus kas harian lewat kalender transaksi dan catat tagihan rutin secara otomatis.
+- Catat utang dan piutang beserta cicilannya, lalu kunci catatan secara otomatis setelah lunas.
+- Pisahkan buku keuangan pribadi, usaha kecil, dan rumah tangga dengan banyak profil terpisah.
+- Ekspor laporan keuangan bulanan ke PDF atau Excel/CSV tanpa internet.
+- Tersedia dalam Bahasa Indonesia dan Bahasa Inggris, lengkap dengan mode Terang dan Gelap.
 
-## Menjalankan Secara Lokal
+## Privasi dan Keamanan
 
-```bash
-npm install
-npm run dev
-```
+- Data keuangan tersimpan lokal di HP Anda tanpa wajib login.
+- Rekaman suara dan foto struk hanya dipakai sementara di perangkat, lalu langsung dihapus setelah teksnya terbaca.
+- Dilengkapi kunci PIN dan sidik jari, serta opsi mencegah tangkapan layar di Pengaturan.
+- Cadangan cloud ke Google bersifat opsional untuk memudahkan pindah HP, dengan pilihan kunci sandi pribadi atau pemulihan akun Google.
 
-## Sinkronisasi Ukuran, Verifikasi & Build Produksi
+## Unduh WiseWallet untuk Android
 
-```bash
-npm run sync-sizes   # Ambil ukuran APK terbaru dari GitHub Releases ke snapshot lokal
-npm run check        # Jalankan validasi otomatis (domain math, kontrak rilis, cache, HTML, kontras WCAG AA)
-npm run build        # Build produksi ke folder dist/
-npm run preview      # Pratinjau hasil build produksi
-```
+WiseWallet mendukung Android 7.0 ke atas. Untuk hampir semua HP Android modern, unduh versi pertama di bawah ini.
 
-## Alur Rilis APK Baru
+| Versi APK | Cocok untuk | Tautan Unduh |
+| :--- | :--- | :--- |
+| HP Android Modern (Direkomendasikan) | Hampir semua HP Android keluaran 2018 ke atas | [Unduh `app-arm64-v8a-release.apk`](https://github.com/Khairul2991/wisewallet/releases/latest/download/app-arm64-v8a-release.apk) |
+| HP Android Lama (32-bit) | HP lama yang menolak pemasangan versi modern | [Unduh `app-armeabi-v7a-release.apk`](https://github.com/Khairul2991/wisewallet/releases/latest/download/app-armeabi-v7a-release.apk) |
+| Chromebook dan Emulator PC | Perangkat Android berprosesor Intel atau AMD | [Unduh `app-x86_64-release.apk`](https://github.com/Khairul2991/wisewallet/releases/latest/download/app-x86_64-release.apk) |
+| Versi Universal | Semua perangkat Android jika ragu memilih | [Unduh `app-release.apk`](https://github.com/Khairul2991/wisewallet/releases/latest/download/app-release.apk) |
 
-1. Buat **Release** baru di `https://github.com/Khairul2991/wisewallet/releases` dengan tag versi (mis. `v1.1.0`, tanpa centang *pre-release* atau *draft*) dan centang **Set as the latest release**.
-2. Unggah keempat berkas APK rilis tanpa mengubah namanya:
-   - `app-arm64-v8a-release.apk` (HP Android modern, direkomendasikan)
-   - `app-armeabi-v7a-release.apk` (HP Android 32-bit lama)
-   - `app-x86_64-release.apk` (Chromebook & emulator PC)
-   - `app-release.apk` (Universal untuk semua perangkat)
-3. Ukuran file di situs akan diperbarui otomatis oleh cache harian browser dan jadwal harian GitHub Actions (atau jalankan workflow **Deploy WiseWallet Landing Page to GitHub Pages** secara manual dari tab **Actions** pada branch `main` untuk pembaruan snapshot instan).
+Daftar seluruh rilis sebelumnya tersedia di [GitHub Releases](https://github.com/Khairul2991/wisewallet/releases). Saat ini unduhan publik tersedia untuk Android, sedangkan versi iOS masih dalam tahap persiapan.
+
+## Cara Pasang di Android
+
+1. Unduh berkas APK yang sesuai dengan perangkat Anda dari tabel di atas atau lewat [situs resmi WiseWallet](https://khairul2991.github.io/wisewallet/#unduh).
+2. Buka berkas yang selesai diunduh. Jika HP meminta izin untuk pertama kali, pilih izinkan pemasangan aplikasi dari browser Anda.
+3. Jika muncul pesan aplikasi tidak terpasang pada HP lama, coba unduh versi 32-bit (`app-armeabi-v7a-release.apk`) atau versi Universal (`app-release.apk`).
+
+## Pertanyaan dan Masukan
+
+Jika Anda menemukan kendala, punya saran fitur, atau ingin bertanya seputar WiseWallet, kirim pesan lewat [formulir kontak di situs](https://khairul2991.github.io/wisewallet/#kontak) atau email langsung ke `auni4040@gmail.com`.
