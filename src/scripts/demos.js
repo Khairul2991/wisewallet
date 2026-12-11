@@ -444,7 +444,7 @@ export function initDemos(i18n) {
         <div class="kpi-grid">
           <div class="kpi-tile"><span>${id ? 'Terpakai' : 'Spent'}</span><strong class="money" id="bd-spent">${formatRupiah(evalRes.spent)}</strong></div>
           <div class="kpi-tile"><span>${id ? 'Batas Anggaran' : 'Budget Limit'}</span><strong class="money">${formatRupiah(evalRes.limit)}</strong></div>
-          <div class="kpi-tile"><span>${evalRes.remaining >= 0 ? (id ? 'Sisa Anggaran' : 'Remaining') : id ? 'Kelebihan' : 'Overspent'}</span><strong class="money" style="color:${colorVar};" id="bd-rem">${formatRupiah(Math.abs(evalRes.remaining))}</strong></div>
+          <div class="kpi-tile"><span id="bd-rem-label">${evalRes.remaining >= 0 ? (id ? 'Sisa Anggaran' : 'Remaining') : id ? 'Kelebihan' : 'Overspent'}</span><strong class="money" style="color:${colorVar};" id="bd-rem">${formatRupiah(Math.abs(evalRes.remaining))}</strong></div>
           <div class="kpi-tile"><span>${id ? 'Batas Aman Harian (10 hari)' : 'Safe Daily Limit (10 days)'}</span><strong class="money text-brand" id="bd-daily">${formatRupiah(evalRes.dailyLimit)}</strong></div>
         </div>
       `;
@@ -1109,6 +1109,7 @@ export function initDemos(i18n) {
       const pill = document.getElementById('budget-status-pill');
       const bar = document.getElementById('budget-bar');
       const spentEl = document.getElementById('bd-spent');
+      const remLabelEl = document.getElementById('bd-rem-label');
       const remEl = document.getElementById('bd-rem');
       const dailyEl = document.getElementById('bd-daily');
       if (pill) {
@@ -1121,6 +1122,16 @@ export function initDemos(i18n) {
         bar.style.background = colorVar;
       }
       if (spentEl) spentEl.textContent = formatRupiah(evalRes.spent);
+      if (remLabelEl) {
+        remLabelEl.textContent =
+          evalRes.remaining >= 0
+            ? id
+              ? 'Sisa Anggaran'
+              : 'Remaining'
+            : id
+              ? 'Kelebihan'
+              : 'Overspent';
+      }
       if (remEl) {
         remEl.textContent = formatRupiah(Math.abs(evalRes.remaining));
         remEl.style.color = colorVar;
@@ -1204,7 +1215,14 @@ export function initDemos(i18n) {
   // Backdrop click light-dismiss for native <dialog>
   document.querySelectorAll('dialog.wise-dialog').forEach((dlg) => {
     dlg.addEventListener('click', (e) => {
-      if (e.target === dlg) dlg.close();
+      if (e.target !== dlg) return;
+      const rect = dlg.getBoundingClientRect();
+      const clickedOutside =
+        e.clientX < rect.left ||
+        e.clientX > rect.right ||
+        e.clientY < rect.top ||
+        e.clientY > rect.bottom;
+      if (clickedOutside) dlg.close();
     });
   });
 
